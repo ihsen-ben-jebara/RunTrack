@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Accès au serveur PHP (cours §6.5.7) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- GPS : position précise pour mesurer la distance -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <uses-feature
+        android:name="android.hardware.location.gps"
+        android:required="false" />
+
+    <!-- usesCleartextTraffic : le serveur XAMPP local est en http, pas en https -->
+    <application
+        android:allowBackup="true"
+        android:icon="@android:drawable/ic_menu_mylocation"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.RunTrack"
+        android:usesCleartextTraffic="true">
+
+        <activity
+            android:name=".LoginActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".RegisterActivity"
+            android:label="@string/titre_inscription" />
+        <activity android:name=".MainActivity" />
+        <!-- Portrait : une rotation recréerait l'activité et couperait la course -->
+        <activity
+            android:name=".CourseActivity"
+            android:label="@string/titre_course"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".HistoriqueActivity"
+            android:label="@string/titre_historique" />
+        <activity
+            android:name=".DefisActivity"
+            android:label="@string/titre_defis" />
+        <activity
+            android:name=".ProfilActivity"
+            android:label="@string/titre_profil" />
+    </application>
+</manifest>

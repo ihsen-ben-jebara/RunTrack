@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <Spinner
+        android:id="@+id/spTri"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true" />
+
+    <!-- Filtres côte à côte : défi et résultat -->
+    <LinearLayout
+        android:id="@+id/filtres"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/spTri"
+        android:orientation="horizontal">
+
+        <Spinner
+            android:id="@+id/spDefi"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1" />
+
+        <Spinner
+            android:id="@+id/spResultat"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvResume"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/filtres"
+        android:paddingTop="8dp"
+        android:textColor="@color/primaire"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvAide"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/tvResume"
+        android:paddingBottom="8dp"
+        android:text="@string/aide_carte"
+        android:textColor="@color/texte_secondaire"
+        android:textSize="12sp" />
+
+    <ListView
+        android:id="@+id/lvCourses"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/tvAide" />
+
+    <TextView
+        android:id="@+id/tvVide"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/tvAide"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="32dp"
+        android:text="@string/aucune_course"
+        android:textColor="@color/texte_secondaire" />
+</RelativeLayout>

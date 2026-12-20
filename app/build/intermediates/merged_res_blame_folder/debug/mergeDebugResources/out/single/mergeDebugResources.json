@@ -1,0 +1,30 @@
+[
+    {
+        "merged": "com.example.runtrack.app-debug-23:/layout_activity_profil.xml.flat",
+        "source": "com.example.runtrack.app-main-25:/layout/activity_profil.xml"
+    },
+    {
+        "merged": "com.example.runtrack.app-debug-23:/layout_activity_defis.xml.flat",
+        "source": "com.example.runtrack.app-main-25:/layout/activity_defis.xml"
+    },
+    {
+        "merged": "com.example.runtrack.app-debug-23:/layout_activity_register.xml.flat",
+        "source": "com.example.runtrack.app-main-25:/layout/activity_register.xml"
+    },
+    {
+        "merged": "com.example.runtrack.app-debug-23:/layout_activity_main.xml.flat",
+        "source": "com.example.runtrack.app-main-25:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.example.runtrack.app-debug-23:/layout_activity_login.xml.flat",
+        "source": "com.example.runtrack.app-main-25:/layout/activity_login.xml"
+    },
+    {
+        "merged": "com.example.runtrack.app-debug-23:/layout_activity_historique.xml.flat",
+        "source": "com.example.runtrack.app-main-25:/layout/activity_historique.xml"
+    },
+    {
+        "merged": "com.example.runtrack.app-debug-23:/layout_activity_course.xml.flat",
+        "source": "com.example.runtrack.app-main-25:/layout/activity_course.xml"
+    }
+]

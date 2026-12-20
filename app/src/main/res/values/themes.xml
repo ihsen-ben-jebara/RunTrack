@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.RunTrack" parent="Theme.AppCompat.Light.DarkActionBar">
+        <item name="colorPrimary">@color/primaire</item>
+        <item name="colorPrimaryDark">@color/primaire_fonce</item>
+        <item name="colorAccent">@color/accent</item>
+    </style>
+</resources>

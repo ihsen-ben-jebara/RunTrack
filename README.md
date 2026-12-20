@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # RunTrack
 
 
@@ -91,3 +92,90 @@ For open source projects, say how it is licensed.
 
 ## Project status
 If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+=======
+# RunTrack : défis de course à pied mesurés par GPS
+
+Le coach crée des défis (« 5 km en 40 min »). Le coureur lance un défi : le **GPS** mesure la distance,
+un **Timer** décompte le temps limite, une **ProgressBar** montre la progression.
+Le défi est réussi si la distance est atteinte avant la fin du temps.
+Application Android (Java), base locale SQLite synchronisée avec un serveur PHP/MySQL.
+
+## 1. Lancer le serveur (XAMPP)
+
+1. Installer XAMPP, démarrer **Apache** et **MySQL**.
+2. Ouvrir http://localhost/phpmyadmin, onglet **Importer**, choisir `serveur/base.sql`.
+3. Copier le dossier `serveur/runtrack_api` dans `C:\xampp\htdocs\`.
+4. Vérifier dans le navigateur : http://localhost/runtrack_api/get_defis.php
+   doit afficher trois défis en JSON.
+
+## 2. Lancer l'application
+
+1. Android Studio : **File > Open** et choisir le dossier `RunTrack` (laisser Gradle se synchroniser).
+2. **Émulateur** : rien à changer, `10.0.2.2` désigne le PC. Prendre une image système
+   « Google APIs » ou « Google Play » pour avoir Google Maps.
+3. **Vrai téléphone** : dans `Api.java`, remplacer `10.0.2.2` par l'adresse IP du PC
+   (commande `ipconfig`), avec le PC et le téléphone sur le même Wi-Fi.
+
+Compte coach : `coach@runtrack.tn` / `admin123`
+
+## 3. Simuler une course sur l'émulateur (démo du GPS)
+
+1. Dans l'app : **Lancer un défi**, choisir **Sprint démo** (200 m en 3 min), **Démarrer**,
+   puis autoriser la localisation.
+2. Dans l'émulateur : menu **⋯ (Extended controls) > Location > Routes**.
+3. Cliquer deux points à environ 300 m l'un de l'autre sur la carte, puis **Save route**.
+4. **Play route** (vitesse 2x) : la distance augmente, la barre avance, et le défi est réussi à 200 m.
+5. Dans **Mes courses**, toucher la course : Google Maps s'ouvre sur le point de départ.
+
+Sur un vrai téléphone, il suffit de marcher dehors.
+
+## 4. Arborescence
+
+```
+app/src/main/
+├── AndroidManifest.xml          permissions INTERNET + localisation, 7 activités
+├── java/com/example/runtrack/
+│   ├── LoginActivity            connexion (locale puis serveur)
+│   ├── RegisterActivity         inscription avec validations
+│   ├── MainActivity             accueil, objectif km de la semaine, synchronisation
+│   ├── CourseActivity           course : GPS + Timer + ProgressBar
+│   ├── HistoriqueActivity       courses triées / filtrées, départ sur la carte
+│   ├── DefisActivity            gestion des défis (coach)
+│   ├── ProfilActivity           profil et objectif hebdomadaire
+│   ├── DatabaseHelper           SQLiteOpenHelper
+│   ├── TableUtilisateurs / TableDefis / TableCourses   requêtes SQL
+│   ├── Api                      appels HTTP GET / POST + JSON
+│   ├── Synchro                  synchronisation SQLite <-> MySQL
+│   └── Session, Securite, Utilisateur
+└── res/layout, res/values       interfaces XML, textes, couleurs
+serveur/
+├── base.sql                     tables MySQL + données de départ
+└── runtrack_api/*.php           scripts PDO qui répondent en JSON
+```
+
+## 5. Scénario de démonstration (dans l'ordre du barème)
+
+| Barème | À montrer |
+|---|---|
+| Interfaces (10) | 7 écrans : LinearLayout, RelativeLayout (historique), TableLayout (profil), ScrollView, ListView, Spinner, ProgressBar |
+| Navigation (5) | Connexion → Accueil → chaque écran, retour ; la session reste ouverte au redémarrage |
+| Connexion / inscription (5) | Créer un compte (essayer un email invalide, un mot de passe trop court), se déconnecter, se reconnecter |
+| Fonctionnalités (15) | Lancer « Sprint démo », simuler la route : défi réussi ; relancer et appuyer sur Arrêter : non réussi |
+| Rôles (5) | Coureur : pas de bouton « Gérer les défis ». Coach : crée des défis et voit les courses de tous |
+| SQLite (5) | Couper le Wi-Fi : tout fonctionne quand même (données locales) |
+| Timer (10) | Compte à rebours du temps limite ; s'il arrive à 00:00 le défi est perdu |
+| ProgressBar (10) | Barre de distance pendant la course, barre de l'objectif de la semaine, indicateur de chargement (connexion, synchro) |
+| Backend (10) | Montrer les tables dans phpMyAdmin après une synchronisation |
+| Synchronisation (10) | Course faite hors ligne → rallumer le Wi-Fi → « Synchroniser » → elle apparaît dans MySQL. Le coach ajoute un défi → le coureur le reçoit |
+| Profil / préférences (5) | Modifier nom et objectif km/semaine ; la barre de l'accueil s'adapte |
+| Tri / filtre (5) | Historique : 4 tris, filtre par défi, filtre réussies / non réussies, total des km |
+| GPS (bonus 5) | Distance mesurée en direct + départ de chaque course affiché sur la carte |
+| Intents implicites (bonus, partiel) | `geo:` vers l'app de cartes, ouverture des paramètres de localisation |
+
+## 6. Fonctionnement de la synchronisation
+
+Chaque ligne locale porte `synced = 0` tant qu'elle n'est pas envoyée.
+« Synchroniser » (et l'ouverture de l'accueil) envoie ces lignes en POST, les marque `synced = 1`,
+puis récupère en GET les défis et les courses du serveur.
+Un identifiant `uuid` unique, des deux côtés, empêche les doublons.
+>>>>>>> 8a100d0 ( projet complet)

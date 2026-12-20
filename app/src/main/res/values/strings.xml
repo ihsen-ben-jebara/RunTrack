@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RunTrack</string>
+    <string name="slogan">Relève les défis de course de ton coach</string>
+
+    <!-- Connexion / inscription -->
+    <string name="hint_nom">Nom complet</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_mdp">Mot de passe</string>
+    <string name="hint_mdp2">Confirmer le mot de passe</string>
+    <string name="connexion">Se connecter</string>
+    <string name="pas_de_compte">Pas de compte ? S\'inscrire</string>
+    <string name="compte_demo">Compte coach de démo : coach@runtrack.tn / admin123</string>
+    <string name="titre_inscription">Inscription</string>
+    <string name="inscrire">Créer mon compte</string>
+    <string name="compte_cree">Compte créé, bienvenue !</string>
+    <string name="erreur_champ_vide">Champ obligatoire</string>
+    <string name="erreur_email">Email invalide</string>
+    <string name="erreur_mdp_court">6 caractères minimum</string>
+    <string name="erreur_mdp_different">Les mots de passe ne correspondent pas</string>
+    <string name="erreur_email_pris">Cet email est déjà utilisé</string>
+    <string name="erreur_connexion_hors_ligne">Email ou mot de passe incorrect (serveur injoignable)</string>
+
+    <!-- Accueil -->
+    <string name="bonjour">Bonjour %1$s</string>
+    <string name="bonjour_admin">Bonjour %1$s (coach)</string>
+    <string name="objectif_du_jour">Objectif de la semaine</string>
+    <string name="objectif_progres">%1$.2f / %2$d km parcourus cette semaine</string>
+    <string name="objectif_atteint">%1$.2f / %2$d km : objectif atteint !</string>
+    <string name="btn_course">Lancer un défi</string>
+    <string name="btn_historique">Mes courses</string>
+    <string name="btn_defis">Gérer les défis</string>
+    <string name="btn_profil">Mon profil</string>
+    <string name="btn_sync">Synchroniser</string>
+    <string name="btn_deconnexion">Déconnexion</string>
+    <string name="sync_en_cours">Synchronisation…</string>
+    <string name="sync_echec">Serveur injoignable : données gardées sur le téléphone</string>
+
+    <!-- Course (GPS + Timer) -->
+    <string name="titre_course">Course</string>
+    <string name="defi">Défi</string>
+    <string name="temps_restant">Temps restant</string>
+    <string name="distance_progres">%1$.2f / %2$.2f km</string>
+    <string name="demarrer">Démarrer</string>
+    <string name="arreter">Arrêter</string>
+    <string name="aucun_defi">Aucun défi : le coach doit en créer un</string>
+    <string name="activer_gps">Activez la localisation pour mesurer la course</string>
+    <string name="permission_refusee">Permission de localisation précise refusée : impossible de mesurer la distance</string>
+    <string name="gps_pret">Choisis un défi puis démarre</string>
+    <string name="gps_recherche">Recherche du signal GPS…</string>
+    <string name="gps_ok">Signal GPS OK, cours !</string>
+    <string name="gps_coupe">Localisation coupée !</string>
+    <string name="defi_reussi">Défi réussi, bravo !</string>
+    <string name="defi_rate">Défi non réussi</string>
+    <string name="course_enregistree">Course enregistrée : %1$.2f km en %2$d:%3$02d</string>
+
+    <!-- Historique -->
+    <string name="titre_historique">Mes courses</string>
+    <string name="titre_toutes_courses">Courses de tous les coureurs</string>
+    <string name="tous_defis">Tous les défis</string>
+    <string name="resume_courses">%1$d course(s), %2$.2f km au total</string>
+    <string name="aide_carte">Touchez une course pour voir son départ sur la carte</string>
+    <string name="aucune_course">Aucune course pour l\'instant</string>
+    <string name="pas_de_position">Pas de position GPS pour cette course</string>
+    <string name="pas_d_app_carte">Aucune application de cartes installée</string>
+    <string name="depart">Départ</string>
+
+    <!-- Défis (coach) -->
+    <string name="titre_defis">Défis</string>
+    <string name="hint_nom_defi">Nom du défi</string>
+    <string name="hint_distance">Distance (km)</string>
+    <string name="hint_duree">Temps limite (min)</string>
+    <string name="ajouter">Ajouter</string>
+    <string name="reserve_coach">Réservé au coach</string>
+    <string name="erreur_defi_existe">Ce défi existe déjà</string>
+    <string name="erreur_distance">Entre 0,1 et 100 km</string>
+    <string name="erreur_duree">Entre 1 et 600 minutes</string>
+    <string name="defi_ajoute">Défi ajouté</string>
+
+    <!-- Profil -->
+    <string name="titre_profil">Mon profil</string>
+    <string name="label_email">Email</string>
+    <string name="label_role">Rôle</string>
+    <string name="label_nom">Nom</string>
+    <string name="label_objectif">Objectif (km/semaine)</string>
+    <string name="role_admin">Coach</string>
+    <string name="role_coureur">Coureur</string>
+    <string name="enregistrer">Enregistrer</string>
+    <string name="erreur_objectif">Entre 1 et 500 km</string>
+    <string name="profil_enregistre">Profil enregistré</string>
+
+    <!-- Même ordre que TableCourses.ORDRES -->
+    <string-array name="tris">
+        <item>Plus récentes</item>
+        <item>Plus anciennes</item>
+        <item>Plus longues</item>
+        <item>Plus rapides</item>
+    </string-array>
+
+    <!-- Même ordre que le paramètre resultat de TableCourses.getListe -->
+    <string-array name="resultats">
+        <item>Tous résultats</item>
+        <item>Réussies</item>
+        <item>Non réussies</item>
+    </string-array>
+</resources>
